@@ -69,7 +69,7 @@ export const index = (req, res) => {
     }
   }
   else
-    filterClauses.push(`(EXTRACT(MONTH FROM COALESCE(release_date, start_date)) = EXTRACT(MONTH FROM CURRENT_DATE)) AND (EXTRACT(YEAR FROM CURRENT_DATE) - EXTRACT(YEAR FROM COALESCE(release_date, start_date)) >= 10) AND ((EXTRACT(YEAR FROM CURRENT_DATE) - EXTRACT(YEAR FROM COALESCE(release_date, start_date))) % 5) = 0`);
+    filterClauses.push(`(TO_CHAR(COALESCE(release_date, start_date), 'MM-DD') BETWEEN TO_CHAR(NOW() - INTERVAL '1 MONTH', 'MM-DD') AND TO_CHAR(NOW(), 'MM-DD')) AND (EXTRACT(YEAR FROM AGE(NOW(), COALESCE(release_date, start_date))) >= 10) AND (EXTRACT(YEAR FROM AGE(NOW(), COALESCE(release_date, start_date))) % 5 = 0)`);
 
   const whereClause = filterClauses.length > 0 ? `WHERE ${filterClauses.join(" AND ")}` : "";
   let orderByClause = "";
@@ -90,7 +90,7 @@ export const index = (req, res) => {
       break;
     case "default":
     default:
-      orderByClause = `ORDER BY COALESCE(EXTRACT(DAY FROM release_date), EXTRACT(DAY FROM start_date)) ${sanitizedSortOrder}, COALESCE(EXTRACT(MONTH FROM release_date), EXTRACT(MONTH FROM start_date)) ${sanitizedSortOrder}, COALESCE(EXTRACT(YEAR FROM release_date), EXTRACT(YEAR FROM start_date)) ${sanitizedSortOrder}, title ${sanitizedSortOrder}`;
+      orderByClause = `ORDER BY COALESCE(EXTRACT(MONTH FROM release_date), EXTRACT(MONTH FROM start_date)) ${sanitizedSortOrder}, COALESCE(EXTRACT(DAY FROM release_date), EXTRACT(DAY FROM start_date)) ${sanitizedSortOrder}, COALESCE(EXTRACT(YEAR FROM release_date), EXTRACT(YEAR FROM start_date)) ${sanitizedSortOrder}, title ${sanitizedSortOrder}`;
       break;
   }
 

@@ -12,73 +12,141 @@ function MediaCard ({media}) {
   const [years, setYears] = useState("");
 
   useEffect(() => {
-    if (new Date().getUTCFullYear() - new Date(media.release_date || media.start_date).getUTCFullYear() == 100) {
+    if ((new Date() - new Date(media.release_date || media.start_date)).getUTCFullYear() == 100) {
       setAnniversary("obisidian");
-      setYears("100");
+      setYears("100th");
     }
-    else if (new Date().getUTCFullYear() - new Date(media.release_date || media.start_date).getUTCFullYear() == 90) {
+    else if ((new Date() - new Date(media.release_date || media.start_date)).getUTCFullYear() == 90) {
       setAnniversary("granite");
-      setYears("90");
+      setYears("90th");
     }
-    else if (new Date().getUTCFullYear() - new Date(media.release_date || media.start_date).getUTCFullYear() == 80) {
+    else if ((new Date() - new Date(media.release_date || media.start_date)).getUTCFullYear() == 80) {
       setAnniversary("oak");
-      setYears("80");
+      setYears("80th");
     }
-    else if (new Date().getUTCFullYear() - new Date(media.release_date || media.start_date).getUTCFullYear() == 75) {
+    else if ((new Date() - new Date(media.release_date || media.start_date)).getUTCFullYear() == 75) {
       setAnniversary("diamond");
-      setYears("75");
+      setYears("75th");
     }
-    else if (new Date().getUTCFullYear() - new Date(media.release_date || media.start_date).getUTCFullYear() == 70) {
+    else if ((new Date() - new Date(media.release_date || media.start_date)).getUTCFullYear() == 70) {
       setAnniversary("platinum");
-      setYears("70");
+      setYears("70th");
     }
-    else if (new Date().getUTCFullYear() - new Date(media.release_date || media.start_date).getUTCFullYear() == 65) {
+    else if ((new Date() - new Date(media.release_date || media.start_date)).getUTCFullYear() == 65) {
       setAnniversary("sapphire");
-      setYears("65");
+      setYears("65th");
     }
-    else if (new Date().getUTCFullYear() - new Date(media.release_date || media.start_date).getUTCFullYear() == 60) {
+    else if ((new Date() - new Date(media.release_date || media.start_date)).getUTCFullYear() == 60) {
       setAnniversary("diamond");
-      setYears("60");
+      setYears("60th");
     }
-    else if (new Date().getUTCFullYear() - new Date(media.release_date || media.start_date).getUTCFullYear() == 55) {
+    else if ((new Date() - new Date(media.release_date || media.start_date)).getUTCFullYear() == 55) {
       setAnniversary("emerald");
-      setYears("55");
+      setYears("55th");
     }
-    else if (new Date().getUTCFullYear() - new Date(media.release_date || media.start_date).getUTCFullYear() == 50) {
+    else if ((new Date() - new Date(media.release_date || media.start_date)).getUTCFullYear() == 50) {
       setAnniversary("golden");
-      setYears("50");
+      setYears("50th");
     }
-    else if (new Date().getUTCFullYear() - new Date(media.release_date || media.start_date).getUTCFullYear() == 45) {
+    else if ((new Date() - new Date(media.release_date || media.start_date)).getUTCFullYear() == 45) {
       setAnniversary("sapphire");
-      setYears("45");
+      setYears("45th");
     }
-    else if (new Date().getUTCFullYear() - new Date(media.release_date || media.start_date).getUTCFullYear() == 40) {
+    else if ((new Date() - new Date(media.release_date || media.start_date)).getUTCFullYear() == 40) {
       setAnniversary("ruby");
-      setYears("40");
+      setYears("40th");
     }
-    else if (new Date().getUTCFullYear() - new Date(media.release_date || media.start_date).getUTCFullYear() == 35) {
+    else if ((new Date() - new Date(media.release_date || media.start_date)).getUTCFullYear() == 35) {
       setAnniversary("coral");
-      setYears("35");
+      setYears("35th");
     }
-    else if (new Date().getUTCFullYear() - new Date(media.release_date || media.start_date).getUTCFullYear() == 30) {
+    else if ((new Date() - new Date(media.release_date || media.start_date)).getUTCFullYear() == 30) {
       setAnniversary("pearl");
-      setYears("30");
+      setYears("30th");
     }
-    else if (new Date().getUTCFullYear() - new Date(media.release_date || media.start_date).getUTCFullYear() == 25) {
+    else if ((new Date() - new Date(media.release_date || media.start_date)).getUTCFullYear() == 25) {
       setAnniversary("silver");
-      setYears("25");
+      setYears("25th");
     }
-    else if (new Date().getUTCFullYear() - new Date(media.release_date || media.start_date).getUTCFullYear() == 20) {
+    else if ((new Date() - new Date(media.release_date || media.start_date)).getUTCFullYear() == 20) {
       setAnniversary("china-porcelain-emerald");
-      setYears("20");
+      setYears("20th");
     }
-    else if (new Date().getUTCFullYear() - new Date(media.release_date || media.start_date).getUTCFullYear() == 15) {
+    else if ((new Date() - new Date(media.release_date || media.start_date)).getUTCFullYear() == 19) {
+      setAnniversary("jade");
+      setYears("19th");
+    }
+    else if ((new Date() - new Date(media.release_date || media.start_date)).getUTCFullYear() == 18) {
+      setAnniversary("quartz");
+      setYears("18th");
+    }
+    else if ((new Date() - new Date(media.release_date || media.start_date)).getUTCFullYear() == 17) {
+      setAnniversary("orchid");
+      setYears("17th");
+    }
+    else if ((new Date() - new Date(media.release_date || media.start_date)).getUTCFullYear() == 16) {
+      setAnniversary("sapphire");
+      setYears("16th");
+    }
+    else if ((new Date() - new Date(media.release_date || media.start_date)).getUTCFullYear() == 15) {
       setAnniversary("crystal");
-      setYears("15");
+      setYears("15th");
     }
-    else if (new Date().getUTCFullYear() - new Date(media.release_date || media.start_date).getUTCFullYear() == 10) {
+    else if ((new Date() - new Date(media.release_date || media.start_date)).getUTCFullYear() == 14) {
+      setAnniversary("ivory");
+      setYears("14th");
+    }
+    else if ((new Date() - new Date(media.release_date || media.start_date)).getUTCFullYear() == 13) {
+      setAnniversary("lace");
+      setYears("13th");
+    }
+    else if ((new Date() - new Date(media.release_date || media.start_date)).getUTCFullYear() == 12) {
+      setAnniversary("silk");
+      setYears("12th");
+    }
+    else if ((new Date() - new Date(media.release_date || media.start_date)).getUTCFullYear() == 11) {
+      setAnniversary("steel");
+      setYears("11th");
+    }
+    else if ((new Date() - new Date(media.release_date || media.start_date)).getUTCFullYear() == 10) {
       setAnniversary("tin-aluminum");
-      setYears("10");
+      setYears("10th");
+    }
+    else if ((new Date() - new Date(media.release_date || media.start_date)).getUTCFullYear() == 9) {
+      setAnniversary("copper");
+      setYears("9th");
+    }
+    else if ((new Date() - new Date(media.release_date || media.start_date)).getUTCFullYear() == 8) {
+      setAnniversary("bronze");
+      setYears("8th");
+    }
+    else if ((new Date() - new Date(media.release_date || media.start_date)).getUTCFullYear() == 7) {
+      setAnniversary("wool");
+      setYears("7th");
+    }
+    else if ((new Date() - new Date(media.release_date || media.start_date)).getUTCFullYear() == 6) {
+      setAnniversary("iron");
+      setYears("6th");
+    }
+    else if ((new Date() - new Date(media.release_date || media.start_date)).getUTCFullYear() == 5) {
+      setAnniversary("wood");
+      setYears("5th");
+    }
+    else if ((new Date() - new Date(media.release_date || media.start_date)).getUTCFullYear() == 4) {
+      setAnniversary("linen");
+      setYears("4th");
+    }
+    else if ((new Date() - new Date(media.release_date || media.start_date)).getUTCFullYear() == 3) {
+      setAnniversary("leather");
+      setYears("3rd");
+    }
+    else if ((new Date() - new Date(media.release_date || media.start_date)).getUTCFullYear() == 2) {
+      setAnniversary("cotton");
+      setYears("2nd");
+    }
+    else if ((new Date() - new Date(media.release_date || media.start_date)).getUTCFullYear() == 1) {
+      setAnniversary("paper");
+      setYears("1st");
     }
     else {
       setAnniversary("");
@@ -143,7 +211,7 @@ function MediaCard ({media}) {
     <Col>
       <Card className={anniversary ? `border-${anniversary}` : ""}>
         {years && (
-          <span className="anniversary-label">{years}th</span>
+          <span className="anniversary-label">{years}</span>
         )}
         <Card.Img 
           variant="top" 
