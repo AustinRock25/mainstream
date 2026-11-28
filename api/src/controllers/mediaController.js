@@ -217,7 +217,7 @@ export const indexLength = (req, res) => {
     }
   }
   else 
-    filterClauses.push(`(TO_CHAR(COALESCE(release_date, start_date), 'MM-DD') BETWEEN TO_CHAR(NOW() - INTERVAL '1 MONTH', 'MM-DD') AND TO_CHAR(NOW(), 'MM-DD')) AND (EXTRACT(YEAR FROM AGE(NOW(), COALESCE(release_date, start_date))) >= 10) AND (EXTRACT(YEAR FROM AGE(NOW(), COALESCE(release_date, start_date))) % 5 = 0)`);
+    filterClauses.push(`(TO_CHAR(COALESCE(release_date, (SELECT MIN(release_date) FROM seasons_episodes WHERE show_id = m.id)), 'MM-DD') BETWEEN TO_CHAR(NOW() - INTERVAL '1 MONTH', 'MM-DD') AND TO_CHAR(NOW(), 'MM-DD')) AND (EXTRACT(YEAR FROM AGE(NOW(), COALESCE(release_date, (SELECT MIN(release_date) FROM seasons_episodes WHERE show_id = m.id)))) >= 10) AND (EXTRACT(YEAR FROM AGE(NOW(), COALESCE(release_date, (SELECT MIN(release_date) FROM seasons_episodes WHERE show_id = m.id)))) % 5 = 0)`);
 
   const whereClause = filterClauses.length > 0 ? `WHERE ${filterClauses.join(" AND ")}` : "";
 
