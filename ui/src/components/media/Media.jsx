@@ -33,7 +33,7 @@ const getInitialState = () => {
 const getDefaultState = () => ({
   searchTerm: "",
   sortBy: "default",
-  sortOrder: "ASC",
+  sortOrder: "DESC",
   filterType: "all",
   runtime: { min: "", max: "" },
   selectedRatings: [],

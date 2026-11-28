@@ -6,7 +6,7 @@ export const index = (req, res) => {
     beginRecord,
     endRecord,
     sortBy,
-    sortOrder = "ASC",
+    sortOrder = "DESC",
     filterType,
     minRuntime,
     maxRuntime,
