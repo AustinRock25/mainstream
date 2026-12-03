@@ -37,25 +37,13 @@ function MediaCard ({media}) {
       setAnniversary("platinum");
       setYears("70th");
     }
-    else if (age == 65) {
-      setAnniversary("sapphire");
-      setYears("65th");
-    }
     else if (age == 60) {
       setAnniversary("diamond");
       setYears("60th");
     }
-    else if (age == 55) {
-      setAnniversary("emerald");
-      setYears("55th");
-    }
     else if (age == 50) {
       setAnniversary("golden");
       setYears("50th");
-    }
-    else if (age == 45) {
-      setAnniversary("sapphire");
-      setYears("45th");
     }
     else if (age == 40) {
       setAnniversary("ruby");
@@ -74,15 +62,11 @@ function MediaCard ({media}) {
       setYears("25th");
     }
     else if (age == 20) {
-      setAnniversary("china-porcelain-emerald");
+      setAnniversary("china");
       setYears("20th");
     }
-    else if (age == 15) {
-      setAnniversary("crystal");
-      setYears("15th");
-    }
     else if (age == 10) {
-      setAnniversary("tin-aluminum");
+      setAnniversary("tin");
       setYears("10th");
     }
     else {
