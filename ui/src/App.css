@@ -211,6 +211,11 @@ p, td, li {
   box-shadow: 0 4px 14px rgba(75, 85, 99, 0.38);
 }
 
+.card.border-sapphire {
+  --anniversary-gradient: linear-gradient(135deg, #7dd3fc 0%, #0f52ba 35%, #172554 75%, #38bdf8 100%);
+  box-shadow: 0 4px 16px rgba(15, 82, 186, 0.42);
+}
+
 .card.border-oak {
   --anniversary-gradient: linear-gradient(135deg, #d4a373 0%, #a97142 35%, #6f4518 70%, #bc8a5f 100%);
   box-shadow: 0 4px 14px rgba(111, 69, 24, 0.38);
@@ -221,7 +226,7 @@ p, td, li {
   box-shadow: 0 4px 14px rgba(51, 65, 85, 0.42);
 }
 
-.card.border-obsidian {
-  --anniversary-gradient: linear-gradient(135deg, #475569 0%, #1e293b 30%, #090d16 65%, #334155 88%, #020617 100%);
-  box-shadow: 0 4px 16px rgba(2, 6, 23, 0.65);
+.card.border-emerald {
+  --anniversary-gradient: linear-gradient(135deg, #6ee7b7 0%, #10b981 35%, #047857 70%, #34d399 100%);
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.38);
 }

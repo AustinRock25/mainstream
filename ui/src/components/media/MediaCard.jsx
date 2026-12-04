@@ -18,7 +18,7 @@ function MediaCard ({media}) {
       age--;
 
     if (age == 100) {
-      setAnniversary("obisidian");
+      setAnniversary("emerald");
       setYears("100th");
     }
     else if (age == 90) {
@@ -30,7 +30,7 @@ function MediaCard ({media}) {
       setYears("80th");
     }
     else if (age == 75) {
-      setAnniversary("diamond");
+      setAnniversary("sapphire");
       setYears("75th");
     }
     else if (age == 70) {
@@ -48,10 +48,6 @@ function MediaCard ({media}) {
     else if (age == 40) {
       setAnniversary("ruby");
       setYears("40th");
-    }
-    else if (age == 35) {
-      setAnniversary("coral");
-      setYears("35th");
     }
     else if (age == 30) {
       setAnniversary("pearl");
