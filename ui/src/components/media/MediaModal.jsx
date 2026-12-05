@@ -131,11 +131,7 @@ function MediaModal({ show, setShow, media, user }) {
 
     try {
       const color = await fac.getColorAsync(imgEl, {
-        algorithm: "sqrt",
-        ignoredColor: [
-          [255, 255, 255, 255, 25],
-          [0, 0, 0, 255, 25],
-        ],
+        algorithm: "simple"
       });
       const [r, g, b] = color.value;
 
