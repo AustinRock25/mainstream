@@ -130,13 +130,7 @@ function MediaModal({ show, setShow, media, user }) {
       return;
 
     try {
-      const color = await fac.getColorAsync(imgEl, {
-        algorithm: "dominant",
-        ignoredColor: [
-          [255, 255, 255, 255, 25],
-          [0, 0, 0, 255, 25],
-        ],
-      });
+      const color = await fac.getColorAsync(imgEl, { algorithm: "dominant" });
       const [r, g, b] = color.value;
 
       setTheme({ backgroundColor: color.hex, textColor: getContrastingTextColor(r, g, b) });
