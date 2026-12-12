@@ -1,11 +1,11 @@
 :root {
   --primary-color: #2E8B57;
   --primary-hover-color: #257046;
-  --background-color: #E2E6EC;
-  --surface-color: #F8FAFC;
-  --on-surface-color: #111827;
-  --subtle-text-color: #4B5563;
-  --border-color: #CBD5E1;
+  --background-color: #23272F;
+  --surface-color: #2E3440;
+  --on-surface-color: #F8F9FA;
+  --subtle-text-color: #B8C0CC;
+  --border-color: #464E5D;
 }
 
 #background {
@@ -164,11 +164,6 @@ p, td, li {
   white-space: nowrap;
   z-index: 3;
   pointer-events: none;
-}
-
-.card[class*="border-"]::before,
-.card[class*="border-"] .anniversary-label {
-  top: 5px;
 }
 
 .card.border-10th {
