@@ -9,7 +9,6 @@ function MediaCard ({media}) {
   const [seasonCount, setSeasonCount] = useState(0);
   const [showMediaModal, setShowMediaModal] = useState(false);
   const [anniversary, setAnniversary] = useState("");
-  const [years, setYears] = useState("");
 
   useEffect(() => {
     let age = new Date().getUTCFullYear() - new Date(media.release_date || media.start_date).getUTCFullYear();
@@ -17,58 +16,32 @@ function MediaCard ({media}) {
     if (new Date().getUTCMonth() - new Date(media.release_date || media.start_date).getUTCMonth() < 0 || (new Date().getUTCMonth() - new Date(media.release_date || media.start_date).getUTCMonth() === 0 && new Date().getUTCDate() < new Date(media.release_date || media.start_date).getUTCDate()))
       age--;
 
-    if (age == 100) {
-      setAnniversary("emerald");
-      setYears("100th");
-    }
-    else if (age == 90) {
-      setAnniversary("granite");
-      setYears("90th");
-    }
-    else if (age == 80) {
-      setAnniversary("oak");
-      setYears("80th");
-    }
-    else if (age == 75) {
-      setAnniversary("sapphire");
-      setYears("75th");
-    }
-    else if (age == 70) {
-      setAnniversary("platinum");
-      setYears("70th");
-    }
-    else if (age == 60) {
-      setAnniversary("diamond");
-      setYears("60th");
-    }
-    else if (age == 50) {
-      setAnniversary("golden");
-      setYears("50th");
-    }
-    else if (age == 40) {
-      setAnniversary("ruby");
-      setYears("40th");
-    }
-    else if (age == 30) {
-      setAnniversary("pearl");
-      setYears("30th");
-    }
-    else if (age == 25) {
-      setAnniversary("silver");
-      setYears("25th");
-    }
-    else if (age == 20) {
-      setAnniversary("china");
-      setYears("20th");
-    }
-    else if (age == 10) {
-      setAnniversary("tin");
-      setYears("10th");
-    }
-    else {
+    if (age == 100)
+      setAnniversary("100th");
+    else if (age == 90)
+      setAnniversary("90th");
+    else if (age == 80)
+      setAnniversary("80th");
+    else if (age == 75)
+      setAnniversary("75th");
+    else if (age == 70)
+      setAnniversary("70th");
+    else if (age == 60)
+      setAnniversary("60th");
+    else if (age == 50)
+      setAnniversary("50th");
+    else if (age == 40)
+      setAnniversary("40th");
+    else if (age == 30)
+      setAnniversary("30th");
+    else if (age == 25)
+      setAnniversary("25th");
+    else if (age == 20)
+      setAnniversary("20th");
+    else if (age == 10)
+      setAnniversary("10th");
+    else
       setAnniversary("");
-      setYears("");
-    }
 
     if (media.type !== "show")
       return;
@@ -127,8 +100,8 @@ function MediaCard ({media}) {
   return (
     <Col>
       <Card className={anniversary ? `border-${anniversary}` : ""}>
-        {years && (
-          <span className="anniversary-label">{years}</span>
+        {anniversary && (
+          <span className="anniversary-label">{anniversary}</span>
         )}
         <Card.Img 
           variant="top" 

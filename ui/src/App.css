@@ -1,11 +1,11 @@
 :root {
   --primary-color: #2E8B57;
   --primary-hover-color: #257046;
-  --background-color: #121212;
-  --surface-color: #1E1E1E;
-  --on-surface-color: #FFFFFF;
-  --subtle-text-color: #B0B0B0;
-  --border-color: #444444;
+  --background-color: #E2E6EC;
+  --surface-color: #F8FAFC;
+  --on-surface-color: #111827;
+  --subtle-text-color: #4B5563;
+  --border-color: #CBD5E1;
 }
 
 #background {
@@ -166,67 +166,67 @@ p, td, li {
   pointer-events: none;
 }
 
-.card.border-tin {
-  --anniversary-gradient: linear-gradient(135deg, #e2e8f0 0%, #94a3b8 30%, #64748b 60%, #cbd5e1 85%, #475569 100%);
-  box-shadow: 0 4px 12px rgba(148, 163, 184, 0.35);
+.card[class*="border-"]::before,
+.card[class*="border-"] .anniversary-label {
+  top: 5px;
 }
 
-.card.border-china {
-  --anniversary-gradient: linear-gradient(135deg, #ffffff 0%, #f1f5f9 35%, #dbeafe 65%, #93c5fd 85%, #f8fafc 100%);
-  box-shadow: 0 4px 14px rgba(147, 197, 253, 0.4);
+.card.border-10th {
+  --anniversary-gradient: linear-gradient(135deg, #5C6B73 0%, #9BA8A9 50%, #6E7F80 100%);
+  box-shadow: 0 4px 12px rgba(110, 127, 128, 0.25);
 }
 
-.card.border-silver {
-  --anniversary-gradient: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 25%, #94a3b8 50%, #e2e8f0 75%, #64748b 100%);
-  box-shadow: 0 4px 12px rgba(148, 163, 184, 0.35);
+.card.border-20th {
+  --anniversary-gradient: linear-gradient(135deg, #153E5C 0%, #2E86C1 50%, #1B4F72 100%);
+  box-shadow: 0 4px 12px rgba(27, 79, 114, 0.28);
 }
 
-.card.border-pearl {
-  --anniversary-gradient: linear-gradient(135deg, #fdfbfb 0%, #ebedee 30%, #e2e8f0 55%, #f5d0fe 78%, #ffffff 100%);
-  box-shadow: 0 4px 14px rgba(241, 245, 249, 0.35);
+.card.border-25th {
+  --anniversary-gradient: linear-gradient(135deg, #8E959B 0%, #F2F4F4 50%, #AEB6BF 100%);
+  box-shadow: 0 4px 12px rgba(142, 149, 155, 0.28);
 }
 
-.card.border-coral {
-  --anniversary-gradient: linear-gradient(135deg, #ffa07a 0%, #ff7f50 35%, #e85d3f 70%, #ffb499 100%);
-  box-shadow: 0 4px 16px rgba(255, 127, 80, 0.38);
+.card.border-30th {
+  --anniversary-gradient: linear-gradient(135deg, #E6B0AA 0%, #FDEEF4 50%, #C39BD3 100%);
+  box-shadow: 0 4px 12px rgba(195, 155, 211, 0.28);
 }
 
-.card.border-ruby {
-  --anniversary-gradient: linear-gradient(135deg, #ff758f 0%, #e0115f 35%, #9b111e 70%, #ff4d6d 100%);
-  box-shadow: 0 4px 16px rgba(224, 17, 95, 0.4);
+.card.border-40th {
+  --anniversary-gradient: linear-gradient(135deg, #780A14 0%, #E0115F 50%, #9B111E 100%);
+  box-shadow: 0 4px 14px rgba(155, 17, 30, 0.3);
 }
 
-.card.border-golden {
-  --anniversary-gradient: linear-gradient(135deg, #fef08a 0%, #eab308 30%, #a16207 65%, #fde047 85%, #854d0e 100%);
-  box-shadow: 0 4px 16px rgba(234, 179, 8, 0.38);
+.card.border-50th {
+  --anniversary-gradient: linear-gradient(135deg, #B7950B 0%, #F9E79F 50%, #D4AF37 100%);
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.32);
 }
 
-.card.border-diamond {
-  --anniversary-gradient: linear-gradient(120deg, #ffffff 0%, #e0f2fe 22%, #f5d0fe 44%, #ffffff 65%, #bae6fd 85%, #ffffff 100%);
-  box-shadow: 0 0 14px rgba(224, 242, 254, 0.65);
+.card.border-60th {
+  --anniversary-gradient: linear-gradient(135deg, #48C9B0 0%, #E0FFFF 50%, #5DADE2 100%);
+  box-shadow: 0 4px 14px rgba(93, 173, 226, 0.3);
 }
 
-.card.border-platinum {
-  --anniversary-gradient: linear-gradient(135deg, #e5e7eb 0%, #9ca3af 30%, #4b5563 65%, #d1d5db 88%, #6b7280 100%);
-  box-shadow: 0 4px 14px rgba(75, 85, 99, 0.38);
+.card.border-70th {
+  --anniversary-gradient: linear-gradient(135deg, #273746 0%, #8E9B9E 50%, #36454F 100%);
+  box-shadow: 0 4px 14px rgba(54, 69, 79, 0.32);
 }
 
-.card.border-sapphire {
-  --anniversary-gradient: linear-gradient(135deg, #7dd3fc 0%, #0f52ba 35%, #172554 75%, #38bdf8 100%);
-  box-shadow: 0 4px 16px rgba(15, 82, 186, 0.42);
+.card.border-75th {
+  --anniversary-gradient: linear-gradient(135deg, #023E04 0%, #50C878 50%, #046307 100%);
+  box-shadow: 0 4px 14px rgba(4, 99, 7, 0.3);
 }
 
-.card.border-oak {
-  --anniversary-gradient: linear-gradient(135deg, #d4a373 0%, #a97142 35%, #6f4518 70%, #bc8a5f 100%);
-  box-shadow: 0 4px 14px rgba(111, 69, 24, 0.38);
+.card.border-80th {
+  --anniversary-gradient: linear-gradient(135deg, #4E342E 0%, #A0785A 50%, #6F4E37 100%);
+  box-shadow: 0 4px 12px rgba(111, 78, 55, 0.3);
 }
 
-.card.border-granite {
-  --anniversary-gradient: linear-gradient(135deg, #cbd5e1 0%, #64748b 28%, #334155 55%, #94a3b8 78%, #1e293b 100%);
-  box-shadow: 0 4px 14px rgba(51, 65, 85, 0.42);
+.card.border-90th {
+  --anniversary-gradient: linear-gradient(135deg, #3B3B3B 0%, #D7B49E 50%, #5A5A5A 100%);
+  box-shadow: 0 4px 12px rgba(74, 74, 74, 0.28);
 }
 
-.card.border-emerald {
-  --anniversary-gradient: linear-gradient(135deg, #6ee7b7 0%, #10b981 35%, #047857 70%, #34d399 100%);
-  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.38);
+.card.border-100th {
+  --anniversary-gradient: linear-gradient(135deg, #310062 0%, #D2B4DE 50%, #4B0082 100%);
+  box-shadow: 0 4px 16px rgba(75, 0, 130, 0.32);
 }
