@@ -90,7 +90,7 @@ export const index = (req, res) => {
       break;
     case "default":
     default:
-      orderByClause = `ORDER BY CASE WHEN ((COALESCE(EXTRACT(MONTH FROM release_date), EXTRACT(MONTH FROM start_date)) * 100) + (COALESCE(EXTRACT(DAY FROM release_date), EXTRACT(DAY FROM start_date)))) <= (EXTRACT(MONTH FROM NOW()) * 100) + (EXTRACT(DAY FROM NOW())) THEN 0 ELSE 1 END ${sanitizedSortOrder}, ((COALESCE(EXTRACT(MONTH FROM release_date), EXTRACT(MONTH FROM start_date)) * 100) + (COALESCE(EXTRACT(DAY FROM release_date), EXTRACT(DAY FROM start_date)))) ${sanitizedSortOrder}`;
+      orderByClause = `ORDER BY CASE WHEN ((COALESCE(EXTRACT(MONTH FROM release_date), EXTRACT(MONTH FROM start_date)) * 100) + (COALESCE(EXTRACT(DAY FROM release_date), EXTRACT(DAY FROM start_date)))) <= (EXTRACT(MONTH FROM NOW()) * 100) + (EXTRACT(DAY FROM NOW())) THEN 0 ELSE 1 END ${sanitizedSortOrder}, ((COALESCE(EXTRACT(MONTH FROM release_date), EXTRACT(MONTH FROM start_date)) * 100) + (COALESCE(EXTRACT(DAY FROM release_date), EXTRACT(DAY FROM start_date)))) ${sanitizedSortOrder == "ASC" ? "DESC" : "ASC"}`;
       break;
   }
 
