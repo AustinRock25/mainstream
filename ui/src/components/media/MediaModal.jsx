@@ -228,7 +228,7 @@ function MediaModal({ show, setShow, media, user }) {
     if (Number(scaleId) === 20) {
       newGrade = Math.round(Number.parseFloat((g / 100) * scaleMax++) * (1 / scaleStep)) / (1 / scaleStep);
 
-      if (newGrade === 0) 
+      if (newGrade <= 1) 
         return "F";
       else if (newGrade === 2) 
         return "D-";
