@@ -18,7 +18,7 @@ function MediaForm({ show, setShow, media, season }) {
   const [activeEpisodeIndex, setActiveEpisodeIndex] = useState(null); 
   const [selected, setSelected] = useState([]);
   const [shows, setShows] = useState([]);
-  let { user } = useSelector(state => state.auth);
+  const { user } = useSelector(state => state.auth);
 
   const initialFormData = {
     id: "",
@@ -105,7 +105,7 @@ function MediaForm({ show, setShow, media, season }) {
         grade = user.rating_scale_min;
 
       if (user.rating_scale == 20)
-        grade = Math.round(Number.parseFloat((media.grade / 100) * user.rating_scale_max++) * (1 / user.rating_scale_step)) / (1 / user.rating_scale_step);
+        grade = Math.round(Number.parseFloat((media.grade / 100) * 13) * (1 / user.rating_scale_step)) / (1 / user.rating_scale_step);
 
       setFormData({
         id: media.id || "",
