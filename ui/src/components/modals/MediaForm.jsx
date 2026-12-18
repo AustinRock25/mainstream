@@ -104,9 +104,6 @@ function MediaForm({ show, setShow, media, season }) {
       if (grade < user.rating_scale_min)
         grade = user.rating_scale_min;
 
-      if (user.rating_scale == 20 && (grade == 1 || grade == 2))
-        grade = 0;
-
       setFormData({
         id: media.id || "",
         title: media.title || "",
@@ -233,29 +230,29 @@ function MediaForm({ show, setShow, media, season }) {
     if (user.rating_scale != 20)
       return Number.parseFloat(grade) + `/${user.rating_scale_max}`;
     else {
-      if (grade <= 2)
+      if (grade == 0)
         return "F";
-      else if (grade == 3)
+      else if (grade == 1)
         return "D-";
-      else if (grade == 4)
+      else if (grade == 2)
         return "D";
-      else if (grade == 5)
+      else if (grade == 3)
         return "D+";
-      else if (grade == 6)
+      else if (grade == 4)
         return "C-";
-      else if (grade == 7)
+      else if (grade == 5)
         return "C";
-      else if (grade == 8)
+      else if (grade == 6)
         return "C+";
-      else if (grade == 9)
+      else if (grade == 7)
         return "B-";
-      else if (grade == 10)
+      else if (grade == 8)
         return "B";
-      else if (grade == 11)
+      else if (grade == 9)
         return "B+";
-      else if (grade == 12)
+      else if (grade == 10)
         return "A-";
-      else if (grade == 13)
+      else if (grade == 11)
         return "A";
       else
         return "A+";
@@ -273,10 +270,17 @@ function MediaForm({ show, setShow, media, season }) {
     e.preventDefault();
     setIsSubmitting(true);
 
-    if (user.rating_scale == 20 && (formData.grade == 1 || formData.grade == 2))
-      formData.grade = 0;
+    let grade;
 
-    let grade = (parseFloat(formData.grade) / user.rating_scale_max) * 100;
+    if (user.rating_scale == 20) {
+      if (formData.grade == 0)
+        grade = 0;
+      else
+        grade = (parseFloat(formData.grade++) / user.rating_scale_max++) * 100;
+    }
+    else
+      grade = (parseFloat(formData.grade) / user.rating_scale_max) * 100;
+
     const payload = { ...formData, castAndCrew: selected, episodes: episodes, newGrade: grade };
     const apiCall = media?.id ? api.put(`/media/${media.id}`, [payload, media]) : api.post("/media", payload);
   

@@ -218,7 +218,7 @@ function MediaModal({ show, setShow, media, user }) {
     const scaleId = user ? user.rating_scale : ratingScale;
     const activeScale = scales.find((s) => Number(s.id) === Number(scaleId));
     const scaleMin = user ? user.rating_scale_min : activeScale?.min;
-    const scaleMax = user ? user.rating_scale_max : activeScale?.max;
+    let scaleMax = user ? user.rating_scale_max : activeScale?.max;
     const scaleStep = user ? user.rating_scale_step : activeScale?.step;
     let newGrade = Math.round(Number.parseFloat((g / 100) * scaleMax) * (1 / scaleStep)) / (1 / scaleStep);
 
@@ -226,29 +226,31 @@ function MediaModal({ show, setShow, media, user }) {
       newGrade = scaleMin;
 
     if (Number(scaleId) === 20) {
-      if (newGrade <= 2) 
+      newGrade = Math.round(Number.parseFloat((g / 100) * scaleMax++) * (1 / scaleStep)) / (1 / scaleStep);
+
+      if (newGrade === 0) 
         return "F";
-      else if (newGrade === 3) 
+      else if (newGrade === 2) 
         return "D-";
-      else if (newGrade === 4) 
+      else if (newGrade === 3) 
         return "D";
-      else if (newGrade === 5) 
+      else if (newGrade === 4) 
         return "D+";
-      else if (newGrade === 6) 
+      else if (newGrade === 5) 
         return "C-";
-      else if (newGrade === 7) 
+      else if (newGrade === 6) 
         return "C";
-      else if (newGrade === 8) 
+      else if (newGrade === 7) 
         return "C+";
-      else if (newGrade === 9) 
+      else if (newGrade === 8) 
         return "B-";
-      else if (newGrade === 10) 
+      else if (newGrade === 9) 
         return "B";
-      else if (newGrade === 11) 
+      else if (newGrade === 10) 
         return "B+";
-      else if (newGrade === 12) 
+      else if (newGrade === 11) 
         return "A-";
-      else if (newGrade === 13) 
+      else if (newGrade === 12) 
         return "A";
       else 
         return "A+";
