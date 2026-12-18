@@ -18,7 +18,7 @@ function MediaForm({ show, setShow, media, season }) {
   const [activeEpisodeIndex, setActiveEpisodeIndex] = useState(null); 
   const [selected, setSelected] = useState([]);
   const [shows, setShows] = useState([]);
-  const { user } = useSelector(state => state.auth);
+  let { user } = useSelector(state => state.auth);
 
   const initialFormData = {
     id: "",
