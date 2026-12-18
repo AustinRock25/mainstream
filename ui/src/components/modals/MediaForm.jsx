@@ -104,6 +104,9 @@ function MediaForm({ show, setShow, media, season }) {
       if (grade < user.rating_scale_min)
         grade = user.rating_scale_min;
 
+      if (user.rating_scale == 20)
+        grade = Math.round(Number.parseFloat((media.grade / 100) * user.rating_scale_max++) * (1 / user.rating_scale_step)) / (1 / user.rating_scale_step);
+
       setFormData({
         id: media.id || "",
         title: media.title || "",
