@@ -226,31 +226,31 @@ function MediaModal({ show, setShow, media, user }) {
       newGrade = scaleMin;
 
     if (Number(scaleId) === 20) {
-      newGrade = Math.round(Number.parseFloat((g / 100) * scaleMax++) * (1 / scaleStep)) / (1 / scaleStep);
+      newGrade = Math.round(Number.parseFloat((g / 100) * 14) * (1 / scaleStep)) / (1 / scaleStep);
 
-      if (newGrade <= 1) 
+      if (newGrade <= 2) 
         return "F";
-      else if (newGrade === 2) 
-        return "D-";
       else if (newGrade === 3) 
-        return "D";
+        return "D-";
       else if (newGrade === 4) 
-        return "D+";
+        return "D";
       else if (newGrade === 5) 
-        return "C-";
+        return "D+";
       else if (newGrade === 6) 
-        return "C";
+        return "C-";
       else if (newGrade === 7) 
-        return "C+";
+        return "C";
       else if (newGrade === 8) 
-        return "B-";
+        return "C+";
       else if (newGrade === 9) 
-        return "B";
+        return "B-";
       else if (newGrade === 10) 
-        return "B+";
+        return "B";
       else if (newGrade === 11) 
-        return "A-";
+        return "B+";
       else if (newGrade === 12) 
+        return "A-";
+      else if (newGrade === 13) 
         return "A";
       else 
         return "A+";

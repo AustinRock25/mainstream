@@ -104,8 +104,14 @@ function MediaForm({ show, setShow, media, season }) {
       if (grade < user.rating_scale_min)
         grade = user.rating_scale_min;
 
-      if (user.rating_scale == 20)
-        grade = Math.round(Number.parseFloat((media.grade / 100) * 13) * (1 / user.rating_scale_step)) / (1 / user.rating_scale_step);
+      if (user.rating_scale == 20) {
+        grade = Math.round(Number.parseFloat((media.grade / 100) * 14) * (1 / user.rating_scale_step)) / (1 / user.rating_scale_step);
+
+        if (grade <= 2)
+          grade = 0;
+        else
+          grade -= parseInt(2);
+      }
 
       setFormData({
         id: media.id || "",
@@ -278,8 +284,10 @@ function MediaForm({ show, setShow, media, season }) {
     if (user.rating_scale == 20) {
       if (formData.grade == 0)
         grade = 0;
-      else
-        grade = (parseFloat(formData.grade++) / user.rating_scale_max++) * 100;
+      else {
+        formData.grade += parseInt(2);
+        grade = (parseFloat(formData.grade) / 14) * 100;
+      }
     }
     else
       grade = (parseFloat(formData.grade) / user.rating_scale_max) * 100;
