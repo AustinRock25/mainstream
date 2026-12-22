@@ -285,7 +285,7 @@ function MediaForm({ show, setShow, media, season }) {
       if (formData.grade == 0)
         grade = 0;
       else {
-        formData.grade += parseInt(2);
+        formData.grade = parseInt(formData.grade) + parseInt(2);
         grade = (parseFloat(formData.grade) / 14) * 100;
       }
     }
