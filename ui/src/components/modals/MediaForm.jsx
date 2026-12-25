@@ -105,12 +105,48 @@ function MediaForm({ show, setShow, media, season }) {
         grade = user.rating_scale_min;
 
       if (user.rating_scale == 20) {
-        grade = Math.round(Number.parseFloat((media.grade / 100) * 14) * (1 / user.rating_scale_step)) / (1 / user.rating_scale_step);
-
-        if (grade <= 2)
+        if (Math.round(media.grade) <= 19)
           grade = 0;
-        else
-          grade -= parseInt(2);
+        else if (Math.round(media.grade) <= 39) {
+          grade = Math.round(((9/19)*(Math.round(media.grade))) + (960/19));
+
+          if (grade <= 62)
+            grade = 1;
+          else if (grade <= 66)
+            grade = 2;
+          else
+            grade = 3;
+        }
+        else if (Math.round(media.grade) <= 60) {
+          grade = Math.round(((9/20)*(Math.round(media.grade))) + 52);
+
+          if (grade <= 72)
+            grade = 4;
+          else if (grade <= 76)
+            grade = 5;
+          else
+            grade = 6;
+        }
+        else if (Math.round(media.grade) <= 80) {
+          grade = Math.round(((9/19)*(Math.round(media.grade))) + (971/19));
+
+          if (grade <= 82)
+            grade = 7;
+          else if (grade <= 86)
+            grade = 8;
+          else
+            grade = 9;
+        }
+        else {
+          grade = Math.round(((10/19)*(Math.round(media.grade))) + (900/19));
+
+          if (grade <= 92)
+            grade = 10;
+          else if (grade <= 96)
+            grade = 11;
+          else
+            grade = 12;
+        }
       }
 
       setFormData({
@@ -283,11 +319,31 @@ function MediaForm({ show, setShow, media, season }) {
 
     if (user.rating_scale == 20) {
       if (formData.grade == 0)
-        grade = 0;
-      else {
-        formData.grade = parseInt(formData.grade) + parseInt(2);
-        grade = (parseFloat(formData.grade) / 14) * 100;
-      }
+        grade = (59/2) / (59/19);
+      else if (formData.grade == 1)
+        grade = (((parseFloat(60)+parseFloat(62))/2) - (960/19)) / (9/19);
+      else if (formData.grade == 2)
+        grade = (((parseFloat(63)+parseFloat(66))/2) - (960/19)) / (9/19);
+      else if (formData.grade == 3)
+        grade = (((parseFloat(67)+parseFloat(69))/2) - (960/19)) / (9/19);
+      else if (formData.grade == 4)
+        grade = (((parseFloat(70)+parseFloat(72))/2) - 52) / (9/20);
+      else if (formData.grade == 5)
+        grade = (((parseFloat(73)+parseFloat(76))/2) - 52) / (9/20);
+      else if (formData.grade == 6)
+        grade = (((parseFloat(77)+parseFloat(79))/2) - 52) / (9/20);
+      else if (formData.grade == 7)
+        grade = (((parseFloat(80)+parseFloat(82))/2) - (971/19)) / (9/19);
+      else if (formData.grade == 8)
+        grade = (((parseFloat(83)+parseFloat(86))/2) - (971/19)) / (9/19);
+      else if (formData.grade == 9)
+        grade = (((parseFloat(87)+parseFloat(89))/2) - (971/19)) / (9/19);
+      else if (formData.grade == 10)
+        grade = (((parseFloat(90)+parseFloat(92))/2) - (900/19)) / (10/19);
+      else if (formData.grade == 11)
+        grade = (((parseFloat(93)+parseFloat(96))/2) - (900/19)) / (10/19);
+      else
+        grade = (((parseFloat(97)+parseFloat(100))/2) - (900/19)) / (10/19);
     }
     else
       grade = (parseFloat(formData.grade) / user.rating_scale_max) * 100;

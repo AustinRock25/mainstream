@@ -226,34 +226,48 @@ function MediaModal({ show, setShow, media, user }) {
       newGrade = scaleMin;
 
     if (Number(scaleId) === 20) {
-      newGrade = Math.round(Number.parseFloat((g / 100) * 14) * (1 / scaleStep)) / (1 / scaleStep);
-
-      if (newGrade <= 2) 
+      if (Math.round(g) <= 19)
         return "F";
-      else if (newGrade === 3) 
-        return "D-";
-      else if (newGrade === 4) 
-        return "D";
-      else if (newGrade === 5) 
-        return "D+";
-      else if (newGrade === 6) 
-        return "C-";
-      else if (newGrade === 7) 
-        return "C";
-      else if (newGrade === 8) 
-        return "C+";
-      else if (newGrade === 9) 
-        return "B-";
-      else if (newGrade === 10) 
-        return "B";
-      else if (newGrade === 11) 
-        return "B+";
-      else if (newGrade === 12) 
-        return "A-";
-      else if (newGrade === 13) 
-        return "A";
-      else 
-        return "A+";
+      else if (Math.round(g) <= 39) {
+        newGrade = Math.round(((9/19)*(Math.round(g))) + (960/19));
+
+        if (newGrade <= 62)
+          return "D-";
+        else if (newGrade <= 66)
+          return "D";
+        else
+          return "D+";
+      }
+      else if (Math.round(g) <= 60) {
+        newGrade = Math.round(((9/20)*(Math.round(g))) + 52);
+
+        if (newGrade <= 72)
+          return "C-";
+        else if (newGrade <= 76)
+          return "C";
+        else
+          return "C+";
+      }
+      else if (Math.round(g) <= 80) {
+        newGrade = Math.round(((9/19)*(Math.round(g))) + (971/19));
+
+        if (newGrade <= 82)
+          return "B-";
+        else if (newGrade <= 86)
+          return "B";
+        else
+          return "B+";
+      }
+      else {
+        newGrade = Math.round(((10/19)*(Math.round(g))) + (900/19));
+
+        if (newGrade <= 92)
+          return "A-";
+        else if (newGrade <= 96)
+          return "A";
+        else
+          return "A+";
+      }
     } 
     else 
       return newGrade + `/${scaleMax}`;
