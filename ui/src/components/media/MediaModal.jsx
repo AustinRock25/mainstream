@@ -317,7 +317,7 @@ function MediaModal({ show, setShow, media, user }) {
           <Col xs={12} md={4} className="text-center mb-4 mb-md-0">
             <img ref={posterRef} src={posterSrc} alt={media.title} crossOrigin="anonymous" onLoad={extractPosterTheme} onError={() => setTheme(DEFAULT_THEME)} className="img-fluid rounded mb-3 shadow" style={{ maxHeight: "300px" }} />
             <Stack direction="horizontal" gap={3} className="justify-content-center align-items-center mb-4 mb-md-0">
-              {media.type === "show" && activeSeasonData && media.runtime_tv !== activeSeasonData.runtime && (
+              {media.type === "show" && activeSeasonData && media.runtime_tv > activeSeasonData.runtime && (
                 <p className="fw-bold fs-5 mb-0" style={{ color: theme.textColor }}>{time(activeSeasonData.runtime)}</p>
               )}
               {media.type === "show" && sortedSeasons.length > 1 && activeSeasonData && (
