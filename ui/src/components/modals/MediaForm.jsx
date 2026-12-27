@@ -376,14 +376,13 @@ function MediaForm({ show, setShow, media, season }) {
 
     api.get("/media/anchor", { params: { minGrade, maxGrade, type } })
     .then(response => {
-      setAnchor({});
       setAnchor(response.data[0]);
     });
 
     if (!anchor) 
       return "none";
-
-    return type === "show" ? `${anchor.title} season ${anchor.season} (${new Date(anchor.release_date).getUTCFullYear})` : `${anchor.title} (${new Date(anchor.release_date).getUTCFullYear})`;
+    else
+      return type === "show" ? `${anchor.title} season ${anchor.season} (${new Date(anchor.release_date).getUTCFullYear()})` : `${anchor.title} (${new Date(anchor.release_date).getUTCFullYear()})`;
   }
 
   function handleHide() {
