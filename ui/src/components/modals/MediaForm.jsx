@@ -304,6 +304,81 @@ function MediaForm({ show, setShow, media, season }) {
     }
   }
 
+  const getAnchor = (grade, type) => {
+    let minGrade;
+    let maxGrade;
+
+    if (user.rating_scale == 20) {
+      if (grade == 0) {
+        minGrade = 0;
+        maxGrade = parseFloat(59) / (59/19);
+      }
+      else if (grade == 1) {
+        minGrade = (parseFloat(60) - (960/19)) / (9/19);
+        maxGrade = (parseFloat(62) - (960/19)) / (9/19);
+      }
+      else if (grade == 2) {
+        minGrade = (parseFloat(63) - (960/19)) / (9/19);
+        maxGrade = (parseFloat(66) - (960/19)) / (9/19);
+      }
+      else if (grade == 3) {
+        minGrade = (parseFloat(67) - (960/19)) / (9/19);
+        maxGrade = (parseFloat(69) - (960/19)) / (9/19);
+      }
+      else if (grade == 4) {
+        minGrade = (parseFloat(70) - 52) / (9/20);
+        maxGrade = (parseFloat(72) - 52) / (9/20);
+      }
+      else if (grade == 5) {
+        minGrade = (parseFloat(73) - 52) / (9/20);
+        maxGrade = (parseFloat(76) - 52) / (9/20);
+      }
+      else if (grade == 6) {
+        minGrade = (parseFloat(77) - 52) / (9/20);
+        maxGrade = (parseFloat(79) - 52) / (9/20);
+      }
+      else if (grade == 7) {
+        minGrade = (parseFloat(80) - (971/19)) / (9/19);
+        maxGrade = (parseFloat(82) - (971/19)) / (9/19);
+      }
+      else if (grade == 8) {
+        minGrade = (parseFloat(83) - (971/19)) / (9/19);
+        maxGrade = (parseFloat(86) - (971/19)) / (9/19);
+      }
+      else if (grade == 9) {
+        minGrade = (parseFloat(87) - (971/19)) / (9/19);
+        maxGrade = (parseFloat(89) - (971/19)) / (9/19);
+      }
+      else if (grade == 10) {
+        minGrade = (parseFloat(90) - (900/19)) / (10/19);
+        maxGrade = (parseFloat(92) - (900/19)) / (10/19);
+      }
+      else if (grade == 11) {
+        minGrade = (parseFloat(93) - (900/19)) / (10/19);
+        maxGrade = (parseFloat(96) - (900/19)) / (10/19);
+      }
+      else {
+        minGrade = (parseFloat(97) - (900/19)) / (10/19);
+        maxGrade = 100;
+      }
+    }
+    else {
+      minGrade = ((parseFloat(grade) / user.rating_scale_max) * 100) - (((user.rating_scale_step / 2) / user.rating_scale_max) * 100);
+      maxGrade = ((parseFloat(grade) / user.rating_scale_max) * 100) + (((user.rating_scale_step / 2) / user.rating_scale_max) * 100);
+
+      if (grade == user.rating_scale_min)
+        minGrade = 0;
+
+      if (grade == user.rating_scale_max)
+        maxGrade = 100;
+    }
+
+    api.get("/media/anchor", { params: { minGrade, maxGrade, type } })
+    .then(response => {
+      return type == 'show' ? response.data[0].title + ` season` + response.data[0].season : response.data[0].title;
+    });
+  }
+
   function handleHide() {
     setShow(false);
     setSearchTerm("");
@@ -499,22 +574,21 @@ function MediaForm({ show, setShow, media, season }) {
           )}
           {formData.type && (
             <>
-              <hr/>
+              <Form.Group as={Row} className="mb-3">
+                <Form.Label column sm={3}>Grade: <span>{getGrade(formData.grade)}</span></Form.Label>
+                <Col sm={9}><Form.Range min={user.rating_scale_min} max={user.rating_scale_max} step={user.rating_scale_step} value={formData.grade} onChange={(e) => handleChange(e, "grade")} /><p className="small">Anchor: <i>{getAnchor(formData.grade, formData.type)}</i></p></Col>
+                <Form.Control.Feedback type="invalid">{errors.grade}</Form.Control.Feedback>
+              </Form.Group>
+              {(formData.type === "movie" || formData.id == "na" || media?.id) && (
                 <Form.Group as={Row} className="mb-3">
-                  <Form.Label column sm={3}>Grade: <span>{getGrade(formData.grade)}</span></Form.Label>
-                  <Col sm={9}><Form.Range min={user.rating_scale_min} max={user.rating_scale_max} step={user.rating_scale_step} value={formData.grade} onChange={(e) => handleChange(e, "grade")} /></Col>
-                  <Form.Control.Feedback type="invalid">{errors.grade}</Form.Control.Feedback>
+                  <Form.Label column sm={3}>Rating</Form.Label>
+                  <Col sm={9}>
+                    <Form.Select value={formData.rating} onChange={(e) => handleChange(e, "rating")}>
+                      {formData.type !== "movie" ? Array.isArray(["Not Rated", "TV-Y", "TV-Y7", "TV-Y7 FV", "TV-G", "TV-PG", "TV-14", "TV-MA"]) && ["Not Rated", "TV-Y", "TV-Y7", "TV-Y7 FV", "TV-G", "TV-PG", "TV-14", "TV-MA"].map(r => <option key={r} value={r}>{r}</option>) : Array.isArray(["Not Rated", "G", "PG", "PG-13", "R", "NC-17"]) && ["Not Rated", "G", "PG", "PG-13", "R", "NC-17"].map(r => <option key={r} value={r}>{r}</option>)}
+                    </Form.Select>
+                  </Col>
                 </Form.Group>
-                {(formData.type === "movie" || formData.id == "na" || media?.id) && (
-                  <Form.Group as={Row} className="mb-3">
-                    <Form.Label column sm={3}>Rating</Form.Label>
-                    <Col sm={9}>
-                      <Form.Select value={formData.rating} onChange={(e) => handleChange(e, "rating")}>
-                        {formData.type !== "movie" ? Array.isArray(["Not Rated", "TV-Y", "TV-Y7", "TV-Y7 FV", "TV-G", "TV-PG", "TV-14", "TV-MA"]) && ["Not Rated", "TV-Y", "TV-Y7", "TV-Y7 FV", "TV-G", "TV-PG", "TV-14", "TV-MA"].map(r => <option key={r} value={r}>{r}</option>) : Array.isArray(["Not Rated", "G", "PG", "PG-13", "R", "NC-17"]) && ["Not Rated", "G", "PG", "PG-13", "R", "NC-17"].map(r => <option key={r} value={r}>{r}</option>)}
-                      </Form.Select>
-                    </Col>
-                  </Form.Group>
-                )}
+              )}
               <hr />
               <h5 className="mb-3">Cast & Crew</h5>
               <Row>

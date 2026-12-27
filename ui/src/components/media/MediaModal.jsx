@@ -78,9 +78,9 @@ function MediaModal({ show, setShow, media, user }) {
     if (mediaItem.type !== "show")
       return new Date(mediaItem.release_date).getUTCFullYear();
     else if (mediaItem.completed)
-      return new Date(mediaItem.start_date).getUTCFullYear() === new Date(mediaItem.end_date).getUTCFullYear() ? new Date(mediaItem.start_date).getUTCFullYear() : new Date(mediaItem.start_date).getUTCFullYear() % 1000 > new Date(mediaItem.end_date).getUTCFullYear() % 1000 ? `${new Date(mediaItem.start_date).getUTCFullYear()}-${new Date(mediaItem.end_date).getUTCFullYear()}` : `${new Date(mediaItem.start_date).getUTCFullYear()}–${String(new Date(mediaItem.end_date).getUTCFullYear()).slice(-2)}`;
+      return new Date(mediaItem.release_date).getUTCFullYear() === new Date(mediaItem.end_date).getUTCFullYear() ? new Date(mediaItem.release_date).getUTCFullYear() : new Date(mediaItem.release_date).getUTCFullYear() % 1000 > new Date(mediaItem.end_date).getUTCFullYear() % 1000 ? `${new Date(mediaItem.release_date).getUTCFullYear()}-${new Date(mediaItem.end_date).getUTCFullYear()}` : `${new Date(mediaItem.release_date).getUTCFullYear()}–${String(new Date(mediaItem.end_date).getUTCFullYear()).slice(-2)}`;
     else 
-      return `${new Date(mediaItem.start_date).getUTCFullYear()}-`;
+      return `${new Date(mediaItem.release_date).getUTCFullYear()}-`;
   };
 
   const getPoster = (mediaItem) => {
@@ -117,7 +117,7 @@ function MediaModal({ show, setShow, media, user }) {
     if (media.type !== "show")
       return `posters/${new Date(media.release_date).getUTCFullYear()}_${getPoster(media)}.jpg`;
 
-    const firstRelease = sortedSeasons[0]?.episodes?.[0]?.release_date || media.start_date;
+    const firstRelease = sortedSeasons[0]?.episodes?.[0]?.release_date;
     const baseYear = new Date(firstRelease).getUTCFullYear();
 
     return `posters/${baseYear}_${getPoster(media)}/${currentSeason + 1}.jpg`;
@@ -206,8 +206,7 @@ function MediaModal({ show, setShow, media, user }) {
   };
 
   const getGrade = (mediaItem) => {
-    const rawGrade = mediaItem.type === "show" ? mediaItem.grade_tv : mediaItem.grade;
-    return grade(rawGrade);
+    return grade(mediaItem.grade);
   };
 
   const getGradeSeason = (season) => {
@@ -290,7 +289,7 @@ function MediaModal({ show, setShow, media, user }) {
             </div>
             <div className="d-flex flex-column flex-md-row gap-xs-1 gap-md-4">
               <span className="fw-light fs-5" style={{ color: mutedTextColor }}>{media.rating === "Not Rated" ? "NR" : media.rating}</span>
-              <span className="fw-light fs-5" style={{ color: mutedTextColor }}>{time(media.runtime || media.runtime_tv)}</span>
+              <span className="fw-light fs-5" style={{ color: mutedTextColor }}>{time(media.runtime)}</span>
               {media.type === "movie" && (
                 <span className="fw-bold fs-5" style={{ color: mutedTextColor }}>{getGrade(media)}</span>
               )}
@@ -317,7 +316,7 @@ function MediaModal({ show, setShow, media, user }) {
           <Col xs={12} md={4} className="text-center mb-4 mb-md-0">
             <img ref={posterRef} src={posterSrc} alt={media.title} crossOrigin="anonymous" onLoad={extractPosterTheme} onError={() => setTheme(DEFAULT_THEME)} className="img-fluid rounded mb-3 shadow" style={{ maxHeight: "300px" }} />
             <Stack direction="horizontal" gap={3} className="justify-content-center align-items-center mb-4 mb-md-0">
-              {media.type === "show" && activeSeasonData && media.runtime_tv > activeSeasonData.runtime && (
+              {media.type === "show" && activeSeasonData && media.runtime > activeSeasonData.runtime && (
                 <p className="fw-bold fs-5 mb-0" style={{ color: theme.textColor }}>{time(activeSeasonData.runtime)}</p>
               )}
               {media.type === "show" && sortedSeasons.length > 1 && activeSeasonData && (
@@ -392,7 +391,7 @@ function MediaModal({ show, setShow, media, user }) {
                             )}
                           </Col>
                           <Col xs={12} md={4} className="text-center mb-1 mb-md-0">
-                            <img src={`posters/${new Date(sortedSeasons[0]?.episodes?.[0]?.release_date || media.start_date).getUTCFullYear()}_${getPoster(media)}/${currentSeason + 1}x${ep.episode}.jpg`} alt={media.title} className="img-fluid rounded mb-1 shadow" />
+                            <img src={`posters/${new Date(sortedSeasons[0]?.episodes?.[0]?.release_date).getUTCFullYear()}_${getPoster(media)}/${currentSeason + 1}x${ep.episode}.jpg`} alt={media.title} className="img-fluid rounded mb-1 shadow" />
                           </Col>
                         </Row>
                         <hr className="my-3" />

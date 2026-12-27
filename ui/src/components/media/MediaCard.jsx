@@ -11,9 +11,9 @@ function MediaCard ({media}) {
   const [anniversary, setAnniversary] = useState("");
 
   useEffect(() => {
-    let age = new Date().getUTCFullYear() - new Date(media.release_date || media.start_date).getUTCFullYear();
+    let age = new Date().getUTCFullYear() - new Date(media.release_date).getUTCFullYear();
 
-    if (new Date().getUTCMonth() - new Date(media.release_date || media.start_date).getUTCMonth() < 0 || (new Date().getUTCMonth() - new Date(media.release_date || media.start_date).getUTCMonth() === 0 && new Date().getUTCDate() < new Date(media.release_date || media.start_date).getUTCDate()))
+    if (new Date().getUTCMonth() - new Date(media.release_date).getUTCMonth() < 0 || (new Date().getUTCMonth() - new Date(media.release_date).getUTCMonth() === 0 && new Date().getUTCDate() < new Date(media.release_date).getUTCDate()))
       age--;
 
     if (age == 100)
@@ -53,7 +53,7 @@ function MediaCard ({media}) {
         let found = true;
 
         while (found) {
-          const testPath = `posters/${new Date(media.start_date).getUTCFullYear()}_${getPoster(media)}/${currentSearchSeason}.jpg`;
+          const testPath = `posters/${new Date(media.release_date).getUTCFullYear()}_${getPoster(media)}/${currentSearchSeason}.jpg`;
           const checkResponse = await fetch(testPath, { method: "HEAD" });
 
           if (checkResponse.ok)
@@ -71,7 +71,7 @@ function MediaCard ({media}) {
 
     fetchAndFindMaxSeason();
 
-  }, [media.id, media.type, media.start_date, media.release_date, media.poster]);
+  }, [media.id, media.type, media.release_date, media.poster]);
 
   const handleOpenModal = () => {
     setShowMediaModal(true);
@@ -105,7 +105,7 @@ function MediaCard ({media}) {
         )}
         <Card.Img 
           variant="top" 
-          src={media.type !== "show" ? `posters/${new Date(media.release_date).getUTCFullYear()}_${getPoster(media)}.jpg` : `posters/${new Date(media.start_date).getUTCFullYear()}_${getPoster(media)}/${seasonCount}.jpg`}
+          src={media.type !== "show" ? `posters/${new Date(media.release_date).getUTCFullYear()}_${getPoster(media)}.jpg` : `posters/${new Date(media.release_date).getUTCFullYear()}_${getPoster(media)}/${seasonCount}.jpg`}
           className="rounded"
           onClick={handleOpenModal}
           fluid

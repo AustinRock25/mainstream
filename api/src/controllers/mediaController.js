@@ -34,22 +34,22 @@ export const index = (req, res) => {
     }
 
     if (minRuntime) {
-      filterClauses.push(`COALESCE(runtime, runtime_tv) >= $${paramIndex++}`);
+      filterClauses.push(`runtime >= $${paramIndex++}`);
       params.push(minRuntime);
     }
 
     if (maxRuntime) {
-      filterClauses.push(`COALESCE(runtime, runtime_tv) <= $${paramIndex++}`);
+      filterClauses.push(`runtime <= $${paramIndex++}`);
       params.push(maxRuntime);
     }
 
     if (minGrade) {
-      filterClauses.push(`COALESCE(grade, grade_tv) >= $${paramIndex++}`);
+      filterClauses.push(`grade >= $${paramIndex++}`);
       params.push(minGrade);
     }
 
     if (maxGrade) {
-      filterClauses.push(`COALESCE(grade, grade_tv) <= $${paramIndex++}`);
+      filterClauses.push(`grade <= $${paramIndex++}`);
       params.push(maxGrade);
     }
 
@@ -59,17 +59,17 @@ export const index = (req, res) => {
     }
 
     if (startDate) {
-      filterClauses.push(`COALESCE(release_date, start_date) >= $${paramIndex++}`);
+      filterClauses.push(`release_date >= $${paramIndex++}`);
       params.push(startDate);
     }
 
     if (endDate) {
-      filterClauses.push(`COALESCE(release_date, start_date) <= $${paramIndex++}`);
+      filterClauses.push(`release_date <= $${paramIndex++}`);
       params.push(endDate);
     }
   }
   else
-    filterClauses.push(`(EXTRACT(YEAR FROM AGE(NOW(), COALESCE(release_date, start_date))) = 10 OR EXTRACT(YEAR FROM AGE(NOW(), COALESCE(release_date, start_date))) = 20 OR EXTRACT(YEAR FROM AGE(NOW(), COALESCE(release_date, start_date))) = 25 OR EXTRACT(YEAR FROM AGE(NOW(), COALESCE(release_date, start_date))) = 30 OR EXTRACT(YEAR FROM AGE(NOW(), COALESCE(release_date, start_date))) = 40 OR EXTRACT(YEAR FROM AGE(NOW(), COALESCE(release_date, start_date))) = 50 OR EXTRACT(YEAR FROM AGE(NOW(), COALESCE(release_date, start_date))) = 60 OR EXTRACT(YEAR FROM AGE(NOW(), COALESCE(release_date, start_date))) = 70 OR EXTRACT(YEAR FROM AGE(NOW(), COALESCE(release_date, start_date))) = 75 OR EXTRACT(YEAR FROM AGE(NOW(), COALESCE(release_date, start_date))) = 80 OR EXTRACT(YEAR FROM AGE(NOW(), COALESCE(release_date, start_date))) = 90 OR EXTRACT(YEAR FROM AGE(NOW(), COALESCE(release_date, start_date))) = 100) AND date_added IS NULL`);
+    filterClauses.push(`(EXTRACT(YEAR FROM AGE(NOW(), release_date)) = 10 OR EXTRACT(YEAR FROM AGE(NOW(), release_date)) = 20 OR EXTRACT(YEAR FROM AGE(NOW(), release_date)) = 25 OR EXTRACT(YEAR FROM AGE(NOW(), release_date)) = 30 OR EXTRACT(YEAR FROM AGE(NOW(), release_date)) = 40 OR EXTRACT(YEAR FROM AGE(NOW(), release_date)) = 50 OR EXTRACT(YEAR FROM AGE(NOW(), release_date)) = 60 OR EXTRACT(YEAR FROM AGE(NOW(), release_date)) = 70 OR EXTRACT(YEAR FROM AGE(NOW(), release_date)) = 75 OR EXTRACT(YEAR FROM AGE(NOW(), release_date)) = 80 OR EXTRACT(YEAR FROM AGE(NOW(), release_date)) = 90 OR EXTRACT(YEAR FROM AGE(NOW(), release_date)) = 100) AND date_added IS NULL`);
 
   const whereClause = filterClauses.length > 0 ? `WHERE ${filterClauses.join(" AND ")}` : "";
   let orderByClause = "";
@@ -77,27 +77,27 @@ export const index = (req, res) => {
 
   switch (sortBy) {
     case "grade":
-      orderByClause = `ORDER BY COALESCE(grade, grade_tv) ${sanitizedSortOrder}, title ${sanitizedSortOrder}`;
+      orderByClause = `ORDER BY grade ${sanitizedSortOrder}, title ${sanitizedSortOrder}`;
       break;
     case "release_date":
-      orderByClause = `ORDER BY COALESCE(release_date, start_date) ${sanitizedSortOrder}, title ${sanitizedSortOrder}`;
+      orderByClause = `ORDER BY release_date ${sanitizedSortOrder}, title ${sanitizedSortOrder}`;
       break;
     case "runtime":
-      orderByClause = `ORDER BY COALESCE(runtime, runtime_tv) ${sanitizedSortOrder}, title ${sanitizedSortOrder}`;
+      orderByClause = `ORDER BY runtime ${sanitizedSortOrder}, title ${sanitizedSortOrder}`;
       break;
     case "title":
-      orderByClause = `ORDER BY title ${sanitizedSortOrder}, COALESCE(release_date, start_date) ${sanitizedSortOrder}`;
+      orderByClause = `ORDER BY title ${sanitizedSortOrder}, release_date ${sanitizedSortOrder}`;
       break;
     case "default":
     default:
-      orderByClause = `ORDER BY CASE WHEN ((COALESCE(EXTRACT(MONTH FROM release_date), EXTRACT(MONTH FROM start_date)) * 100) + (COALESCE(EXTRACT(DAY FROM release_date), EXTRACT(DAY FROM start_date)))) <= (EXTRACT(MONTH FROM NOW()) * 100) + (EXTRACT(DAY FROM NOW())) THEN 0 ELSE 1 END ${sanitizedSortOrder}, ((COALESCE(EXTRACT(MONTH FROM release_date), EXTRACT(MONTH FROM start_date)) * 100) + (COALESCE(EXTRACT(DAY FROM release_date), EXTRACT(DAY FROM start_date)))) ${sanitizedSortOrder == "ASC" ? "DESC" : "ASC"}`;
+      orderByClause = `ORDER BY CASE WHEN ((EXTRACT(MONTH FROM release_date) * 100) + EXTRACT(DAY FROM release_date)) <= (EXTRACT(MONTH FROM NOW()) * 100) + (EXTRACT(DAY FROM NOW())) THEN 0 ELSE 1 END ${sanitizedSortOrder}, ((EXTRACT(MONTH FROM release_date) * 100) + EXTRACT(DAY FROM release_date)) ${sanitizedSortOrder == "ASC" ? "DESC" : "ASC"}`;
       break;
   }
 
   const sql = 
     `
       WITH FilteredData AS (
-        SELECT m.id, m.title, m.synopsis, m.grade, (SELECT AVG(grade) FROM seasons WHERE show_id = m.id) AS grade_tv, m.release_date, (SELECT MIN(release_date) FROM seasons_episodes WHERE show_id = m.id) AS start_date, (SELECT MAX(release_date) FROM seasons_episodes WHERE show_id = m.id) AS end_date, m.rating, m.runtime, (SELECT SUM(runtime) FROM seasons_episodes WHERE show_id = m.id) AS runtime_tv, m.completed, m.type, seasons, directors, cast_members, writers, m.date_added
+        SELECT m.id, m.title, m.synopsis, COALESCE(m.grade, (SELECT AVG(grade) FROM seasons WHERE show_id = m.id)) AS grade, COALESCE(m.release_date, (SELECT MIN(release_date) FROM seasons_episodes WHERE show_id = m.id)) AS release_date, (SELECT MAX(release_date) FROM seasons_episodes WHERE show_id = m.id) AS end_date, m.rating, COALESCE(m.runtime, (SELECT SUM(runtime) FROM seasons_episodes WHERE show_id = m.id)) AS runtime, m.completed, m.type, seasons, directors, cast_members, writers, m.date_added
         FROM media m
         LEFT JOIN LATERAL (
           SELECT json_agg(json_build_object('ordering', md.ordering, 'media_id', md.media_id, 'director_id', md.director_id, 'name', p.name, 'birth_date', p.birth_date, 'death_date', p.death_date)) AS directors
@@ -270,7 +270,7 @@ export const indexNew = (req, res) => {
 
   const sql = 
     `
-      SELECT m.id, m.title, m.synopsis, m.grade, (SELECT AVG(grade) FROM seasons WHERE show_id = m.id) AS grade_tv, m.release_date, (SELECT MIN(release_date) FROM seasons_episodes WHERE show_id = m.id) AS start_date, (SELECT MAX(release_date) FROM seasons_episodes WHERE show_id = m.id) AS end_date, m.rating, m.runtime, (SELECT SUM(runtime) FROM seasons_episodes WHERE show_id = m.id) AS runtime_tv, m.completed, m.type, seasons, directors, cast_members, writers
+      SELECT m.id, m.title, m.synopsis, COALESCE(m.grade, (SELECT AVG(grade) FROM seasons WHERE show_id = m.id)) AS grade, COALESCE(m.release_date, (SELECT MIN(release_date) FROM seasons_episodes WHERE show_id = m.id)) AS release_date, (SELECT MAX(release_date) FROM seasons_episodes WHERE show_id = m.id) AS end_date, m.rating, COALESCE(m.runtime, (SELECT SUM(runtime) FROM seasons_episodes WHERE show_id = m.id)) AS runtime, m.completed, m.type, seasons, directors, cast_members, writers
       FROM media m
       LEFT JOIN LATERAL (
         SELECT json_agg(json_build_object('ordering', md.ordering, 'media_id', md.media_id, 'director_id', md.director_id, 'name', p.name, 'birth_date', p.birth_date, 'death_date', p.death_date)) AS directors
@@ -341,6 +341,30 @@ export const seasonCount = (req, res) => {
     `;
 
   query(sql, [req.query.id])
+  .then(results => {
+    res.status(200).json(results.rows);
+  })
+  .catch((error) => {
+    res.status(500).json({ error: `Error: ${error}.` });
+  });
+}
+
+export const anchor = (req, res) => {
+  const sql = 
+    `
+      SELECT m.id, m.title, s.season, COALESCE(m.grade, s.grade) AS grade, COALESCE(m.release_date, ep.start_date) AS release_date, m.type
+      FROM media m
+      LEFT JOIN seasons s ON s.show_id = m.id
+      LEFT JOIN (
+          SELECT show_id, season, MIN(release_date) AS start_date
+          FROM seasons_episodes
+          GROUP BY show_id, season
+      ) ep ON ep.show_id = m.id AND ep.season = s.season
+      WHERE (grade >= $1 AND grade <= $2) AND type = $3
+      ORDER BY release_date DESC LIMIT 1;
+    `;
+
+  query(sql, [req.query.minGrade, req.query.maxGrade, req.query.type])
   .then(results => {
     res.status(200).json(results.rows);
   })
