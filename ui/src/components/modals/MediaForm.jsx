@@ -6,6 +6,7 @@ import { useSelector } from "react-redux";
 
 function MediaForm({ show, setShow, media, season }) {
   const [alert, setAlert] = useState({ message: "", variant: "" });
+  const [anchor, setAnchor] = useState({});
   const [castAndCrew, setCastAndCrew] = useState([]);
   const [castAndCrewEp, setCastAndCrewEp] = useState([]);
   const [errors, setErrors] = useState({});
@@ -375,8 +376,10 @@ function MediaForm({ show, setShow, media, season }) {
 
     api.get("/media/anchor", { params: { minGrade, maxGrade, type } })
     .then(response => {
-      return type == 'show' ? response.data[0].title + ` season` + response.data[0].season : response.data[0].title;
+      setAnchor(response.date[0]);
     });
+
+    return type == 'show' ? anchor.title + ` season ` + anchor.season : anchor.title;
   }
 
   function handleHide() {
@@ -576,7 +579,7 @@ function MediaForm({ show, setShow, media, season }) {
             <>
               <Form.Group as={Row} className="mb-3">
                 <Form.Label column sm={3}>Grade: <span>{getGrade(formData.grade)}</span></Form.Label>
-                <Col sm={9}><Form.Range min={user.rating_scale_min} max={user.rating_scale_max} step={user.rating_scale_step} value={formData.grade} onChange={(e) => handleChange(e, "grade")} /><p className="small">Anchor: <i>{getAnchor(formData.grade, formData.type)}</i></p></Col>
+                <Col sm={9}><Form.Range min={user.rating_scale_min} max={user.rating_scale_max} step={user.rating_scale_step} value={formData.grade} onChange={(e) => handleChange(e, "grade")} /><p className="small">Anchor: <i>{getAnchor(formData.grade, formData.type) || "none"}</i></p></Col>
                 <Form.Control.Feedback type="invalid">{errors.grade}</Form.Control.Feedback>
               </Form.Group>
               {(formData.type === "movie" || formData.id == "na" || media?.id) && (
