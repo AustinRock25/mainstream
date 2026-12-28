@@ -360,11 +360,11 @@ export const anchor = (req, res) => {
           FROM seasons_episodes
           GROUP BY show_id, season
       ) ep ON ep.show_id = m.id AND ep.season = s.season
-      WHERE (COALESCE(m.grade, s.grade) >= $1 AND COALESCE(m.grade, s.grade) <= $2) AND type = $3
+      WHERE (COALESCE(m.grade, s.grade) >= $1 AND COALESCE(m.grade, s.grade) <= $2) AND type = $3 AND COALESCE(m.release_date, ep.start_date) <= $4
       ORDER BY release_date DESC LIMIT 1;
     `;
 
-  query(sql, [req.query.minGrade, req.query.maxGrade, req.query.type])
+  query(sql, [req.query.minGrade, req.query.maxGrade, req.query.type, req.query.date])
   .then(results => {
     res.status(200).json(results.rows);
   })
