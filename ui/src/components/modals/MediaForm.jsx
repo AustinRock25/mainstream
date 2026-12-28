@@ -6,7 +6,7 @@ import { useSelector } from "react-redux";
 
 function MediaForm({ show, setShow, media, season }) {
   const [alert, setAlert] = useState({ message: "", variant: "" });
-  const [anchor, setAnchor] = useState({});
+  const [anchor, setAnchor] = useState(null);
   const [castAndCrew, setCastAndCrew] = useState([]);
   const [castAndCrewEp, setCastAndCrewEp] = useState([]);
   const [errors, setErrors] = useState({});
@@ -305,7 +305,7 @@ function MediaForm({ show, setShow, media, season }) {
     }
   }
 
-  const getAnchor = useCallback(() => {
+  const getAnchorRange = useCallback(() => {
     let minGrade;
     let maxGrade;
 
@@ -374,16 +374,38 @@ function MediaForm({ show, setShow, media, season }) {
         maxGrade = 100;
     }
 
-    api.get("/media/anchor", { params: { minGrade, maxGrade, type: formData.type, date: formData.release_date || episodes[0].release_date } })
+    return { minGrade, maxGrade };
+  }, [formData, !user]);
+
+  useEffect(() => {
+    if (!formData.type) {
+      setAnchor(null);
+      return;
+    }
+
+    let cancelled = false;
+    const { minGrade, maxGrade } = getAnchorRange();
+    const date = formData.release_date || episodes[0]?.release_date || null;
+
+    api.get("/media/anchor", { params: { minGrade, maxGrade, type: formData.type, date } })
     .then(response => {
-      setAnchor(response.data[0]);
+      if (!cancelled)
+        setAnchor(response.data?.[0] ?? null);
+    })
+    .catch(() => {
+      if (!cancelled)
+        setAnchor(null);
     });
 
-    if (!anchor) 
+    return () => { cancelled = true };
+  }, [getAnchorRange, formData.type, formData.release_date, episodes]);
+
+  const getAnchor = useCallback(() => {
+    if (!anchor)
       return "none";
     else
       return formData.type === "show" ? `${anchor.title} season ${anchor.season} (${new Date(anchor.release_date).getUTCFullYear()})` : `${anchor.title} (${new Date(anchor.release_date).getUTCFullYear()})`;
-  }, [formData]);
+  }, [anchor, formData.type]);
 
   function handleHide() {
     setShow(false);
