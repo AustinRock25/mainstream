@@ -305,56 +305,56 @@ function MediaForm({ show, setShow, media, season }) {
     }
   }
 
-  const getAnchor = (grade, type, date) => {
+  const getAnchor = useCallback(() => {
     let minGrade;
     let maxGrade;
 
     if (user.rating_scale == 20) {
-      if (grade == 0) {
+      if (formData.grade == 0) {
         minGrade = 0;
         maxGrade = parseFloat(59) / (59/19);
       }
-      else if (grade == 1) {
+      else if (formData.grade == 1) {
         minGrade = (parseFloat(60) - (960/19)) / (9/19);
         maxGrade = (parseFloat(62) - (960/19)) / (9/19);
       }
-      else if (grade == 2) {
+      else if (formData.grade == 2) {
         minGrade = (parseFloat(63) - (960/19)) / (9/19);
         maxGrade = (parseFloat(66) - (960/19)) / (9/19);
       }
-      else if (grade == 3) {
+      else if (formData.grade == 3) {
         minGrade = (parseFloat(67) - (960/19)) / (9/19);
         maxGrade = (parseFloat(69) - (960/19)) / (9/19);
       }
-      else if (grade == 4) {
+      else if (formData.grade == 4) {
         minGrade = (parseFloat(70) - 52) / (9/20);
         maxGrade = (parseFloat(72) - 52) / (9/20);
       }
-      else if (grade == 5) {
+      else if (formData.grade == 5) {
         minGrade = (parseFloat(73) - 52) / (9/20);
         maxGrade = (parseFloat(76) - 52) / (9/20);
       }
-      else if (grade == 6) {
+      else if (formData.grade == 6) {
         minGrade = (parseFloat(77) - 52) / (9/20);
         maxGrade = (parseFloat(79) - 52) / (9/20);
       }
-      else if (grade == 7) {
+      else if (formData.grade == 7) {
         minGrade = (parseFloat(80) - (971/19)) / (9/19);
         maxGrade = (parseFloat(82) - (971/19)) / (9/19);
       }
-      else if (grade == 8) {
+      else if (formData.grade == 8) {
         minGrade = (parseFloat(83) - (971/19)) / (9/19);
         maxGrade = (parseFloat(86) - (971/19)) / (9/19);
       }
-      else if (grade == 9) {
+      else if (formData.grade == 9) {
         minGrade = (parseFloat(87) - (971/19)) / (9/19);
         maxGrade = (parseFloat(89) - (971/19)) / (9/19);
       }
-      else if (grade == 10) {
+      else if (formData.grade == 10) {
         minGrade = (parseFloat(90) - (900/19)) / (10/19);
         maxGrade = (parseFloat(92) - (900/19)) / (10/19);
       }
-      else if (grade == 11) {
+      else if (formData.grade == 11) {
         minGrade = (parseFloat(93) - (900/19)) / (10/19);
         maxGrade = (parseFloat(96) - (900/19)) / (10/19);
       }
@@ -364,26 +364,29 @@ function MediaForm({ show, setShow, media, season }) {
       }
     }
     else {
-      minGrade = ((parseFloat(grade) / user.rating_scale_max) * 100) - (((user.rating_scale_step / 2) / user.rating_scale_max) * 100);
-      maxGrade = ((parseFloat(grade) / user.rating_scale_max) * 100) + (((user.rating_scale_step / 2) / user.rating_scale_max) * 100);
+      minGrade = ((parseFloat(formData.grade) / user.rating_scale_max) * 100) - (((user.rating_scale_step / 2) / user.rating_scale_max) * 100);
+      maxGrade = ((parseFloat(formData.grade) / user.rating_scale_max) * 100) + (((user.rating_scale_step / 2) / user.rating_scale_max) * 100);
 
-      if (grade == user.rating_scale_min)
+      if (formData.grade == user.rating_scale_min)
         minGrade = 0;
 
-      if (grade == user.rating_scale_max)
+      if (formData.grade == user.rating_scale_max)
         maxGrade = 100;
     }
 
-    api.get("/media/anchor", { params: { minGrade, maxGrade, type, date } })
+    api.get("/media/anchor", { params: { minGrade, maxGrade, type: formData.type, date: formData.release_date || episodes[0].release_date } })
     .then(response => {
       setAnchor(response.data[0]);
+    })
+    .catch(err => {
+      setAnchor(null);
     });
 
     if (!anchor) 
       return "none";
     else
       return type === "show" ? `${anchor.title} season ${anchor.season} (${new Date(anchor.release_date).getUTCFullYear()})` : `${anchor.title} (${new Date(anchor.release_date).getUTCFullYear()})`;
-  }
+  }, [formData.grade, formData.type, user.rating_scale, user.rating_scale_min, user.rating_scale_max, user.rating_scale_step])
 
   function handleHide() {
     setShow(false);
@@ -582,7 +585,7 @@ function MediaForm({ show, setShow, media, season }) {
             <>
               <Form.Group as={Row} className="mb-3">
                 <Form.Label column sm={3}>Grade: <span>{getGrade(formData.grade)}</span></Form.Label>
-                <Col sm={9}><Form.Range min={user.rating_scale_min} max={user.rating_scale_max} step={user.rating_scale_step} value={formData.grade} onChange={(e) => handleChange(e, "grade")} /><p className="small">Anchor: <i>{getAnchor(formData.grade, formData.type, formData.release_date || episodes[0].release_date)}</i></p></Col>
+                <Col sm={9}><Form.Range min={user.rating_scale_min} max={user.rating_scale_max} step={user.rating_scale_step} value={formData.grade} onChange={(e) => handleChange(e, "grade")} /><p className="small">Anchor: <i>{getAnchor}</i></p></Col>
                 <Form.Control.Feedback type="invalid">{errors.grade}</Form.Control.Feedback>
               </Form.Group>
               {(formData.type === "movie" || formData.id == "na" || media?.id) && (
