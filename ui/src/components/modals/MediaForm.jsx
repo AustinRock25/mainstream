@@ -385,7 +385,7 @@ function MediaForm({ show, setShow, media, season }) {
     if (!anchor) 
       return "none";
     else
-      return type === "show" ? `${anchor.title} season ${anchor.season} (${new Date(anchor.release_date).getUTCFullYear()})` : `${anchor.title} (${new Date(anchor.release_date).getUTCFullYear()})`;
+      return formData.type === "show" ? `${anchor.title} season ${anchor.season} (${new Date(anchor.release_date).getUTCFullYear()})` : `${anchor.title} (${new Date(anchor.release_date).getUTCFullYear()})`;
   }, [formData.grade, formData.type])
 
   function handleHide() {
