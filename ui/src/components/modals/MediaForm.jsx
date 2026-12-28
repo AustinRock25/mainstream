@@ -377,16 +377,13 @@ function MediaForm({ show, setShow, media, season }) {
     api.get("/media/anchor", { params: { minGrade, maxGrade, type: formData.type, date: formData.release_date || episodes[0].release_date } })
     .then(response => {
       setAnchor(response.data[0]);
-    })
-    .catch(err => {
-      setAnchor(null);
     });
 
     if (!anchor) 
       return "none";
     else
       return formData.type === "show" ? `${anchor.title} season ${anchor.season} (${new Date(anchor.release_date).getUTCFullYear()})` : `${anchor.title} (${new Date(anchor.release_date).getUTCFullYear()})`;
-  }, [formData.grade, formData.type])
+  }, [formData]);
 
   function handleHide() {
     setShow(false);
