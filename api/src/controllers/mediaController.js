@@ -366,7 +366,27 @@ export const anchor = (req, res) => {
 
   query(sql, [req.query.minGrade, req.query.maxGrade, req.query.type, req.query.date])
   .then(results => {
-    res.status(200).json(results.rows);
+    if (!results.rows) {
+      query(`
+              SELECT m.id, m.title, s.season, COALESCE(m.grade, s.grade) AS grade, COALESCE(m.release_date, ep.start_date) AS release_date, m.type
+              FROM media m
+              LEFT JOIN seasons s ON s.show_id = m.id
+              LEFT JOIN (
+                  SELECT show_id, season, MIN(release_date) AS start_date
+                  FROM seasons_episodes
+                  GROUP BY show_id, season
+              ) ep ON ep.show_id = m.id AND ep.season = s.season
+              WHERE (COALESCE(m.grade, s.grade) >= $1 AND COALESCE(m.grade, s.grade) <= $2) AND type = $3 AND COALESCE(m.release_date, ep.start_date) > $4
+              ORDER BY release_date ASC LIMIT 1;`, [req.query.minGrade, req.query.maxGrade, req.query.type, req.query.date])
+      .then(result => {
+        res.status(200).json(result.rows);
+      })
+      .catch((error) => {
+        res.status(500).json({ error: `Error: ${error}.` });
+      });
+    }
+    else
+      res.status(200).json(results.rows);
   })
   .catch((error) => {
     res.status(500).json({ error: `Error: ${error}.` });
