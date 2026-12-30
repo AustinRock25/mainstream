@@ -366,7 +366,7 @@ export const anchor = (req, res) => {
 
   query(sql, [req.query.minGrade, req.query.maxGrade, req.query.type, req.query.date])
   .then(results => {
-    if (!results.rows) {
+    if (results.rows == null || results.rows == "") {
       query(`
               SELECT m.id, m.title, s.season, COALESCE(m.grade, s.grade) AS grade, COALESCE(m.release_date, ep.start_date) AS release_date, m.type
               FROM media m
